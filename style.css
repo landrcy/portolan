@@ -1,0 +1,537 @@
+/* PORTOLAN — 1311 Undyed Vellum, Iron-Gall Ink, Venetian Vermilion & Ground Lapis */
+
+:root {
+  --vellum: #f3ead6;
+  --vellum-bright: #faf4e6;
+  --vellum-deep: #e2d2b2;
+  --vellum-edge: #c9b288;
+  --ink: #211811;
+  --ink-soft: #5c4a38;
+  --vermilion: #b83b2a;
+  --vermilion-dark: #8f291c;
+  --lapis: #234c74;
+  --verdigris: #387560;
+  --gold: #c9972e;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 0%, #ede0c6 0%, #d8c49e 100%);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.folio-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100dvh;
+}
+
+/* Top Illuminated Bar */
+.folio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: linear-gradient(180deg, var(--vellum-bright) 0%, var(--vellum) 100%);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 7px 11px;
+  box-shadow: 0 3px 0 rgba(33, 24, 17, 0.14);
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.rose-ico {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.vellum-select {
+  background: var(--vellum-bright);
+  color: var(--ink);
+  border: 1.2px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 200px;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(33, 24, 17, 0.055);
+  border: 1px solid rgba(33, 24, 17, 0.24);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+.stat-lbl {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-chip strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.hull-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.hull-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--vermilion);
+  border: 1px solid var(--ink);
+}
+
+.hull-pip.is-lost {
+  background: transparent;
+  opacity: 0.3;
+}
+
+.ink-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--vellum-bright);
+  color: var(--ink);
+  border: 1.2px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, transform 0.1s;
+}
+
+.ink-btn:hover {
+  background: var(--ink);
+  color: var(--vellum-bright);
+}
+
+.ink-btn.is-daily {
+  border-color: var(--lapis);
+  color: var(--lapis);
+}
+
+.ink-btn.is-daily:hover {
+  background: var(--lapis);
+  color: var(--vellum-bright);
+}
+
+.ink-btn.is-active {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--vellum-bright);
+}
+
+.ink-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.72;
+}
+
+/* Main Chart Canvas */
+.chart-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.chart-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 760;
+  max-height: 75dvh;
+  margin: 0 auto;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--vellum);
+  box-shadow: 0 12px 30px rgba(33, 24, 17, 0.24);
+  touch-action: none;
+  user-select: none;
+}
+
+#chart-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Diegetic Log Banner */
+.log-banner {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  background: rgba(250, 244, 230, 0.96);
+  border: 1.5px solid var(--ink);
+  border-left: 4px solid var(--vermilion);
+  border-radius: 5px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(33, 24, 17, 0.22);
+}
+
+.log-kicker {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.log-msg {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+/* Title & Result Folio Overlays */
+.overlay-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(235, 221, 195, 0.56);
+  backdrop-filter: blur(2.5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.folio-card {
+  max-width: 510px;
+  width: 100%;
+  background: linear-gradient(180deg, #fbf6ea 0%, #f1e5cd 100%);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 24px 26px 20px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(33, 24, 17, 0.28), inset 0 0 0 4px rgba(201, 151, 46, 0.22);
+}
+
+.folio-eyebrow {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.folio-logo {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5.5vw, 46px);
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.folio-subtitle {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--lapis);
+  text-transform: uppercase;
+}
+
+.folio-copy {
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #3a2d22;
+}
+
+.folio-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cta-wax {
+  border-radius: 5px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+
+.cta-wax:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(33, 24, 17, 0.22);
+}
+
+.cta-wax.is-vermilion {
+  background: var(--vermilion);
+  color: #fff9ee;
+  border-color: var(--vermilion-dark);
+}
+
+.cta-wax.is-lapis {
+  background: var(--lapis);
+  color: #fff9ee;
+  border-color: #173452;
+}
+
+.cta-wax.is-outline {
+  background: var(--vellum-bright);
+  color: var(--ink);
+}
+
+.folio-keys {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Wax Seal Grade */
+.result-title {
+  margin: 4px 0 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.grade-seal {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d44d39 0%, var(--vermilion) 65%, var(--vermilion-dark) 100%);
+  border: 2.5px solid #f7df9d;
+  box-shadow: 0 4px 12px rgba(143, 41, 28, 0.35), 0 0 0 2px var(--vermilion-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff6dc;
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.res-stat {
+  background: rgba(33, 24, 17, 0.055);
+  border: 1px solid rgba(33, 24, 17, 0.2);
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.res-stat span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.res-stat strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* Bottom Trim & Touch Helm Bar */
+.helm-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: var(--vellum-bright);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 6px 11px;
+}
+
+.trim-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trim-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.trim-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 1.2px solid rgba(33, 24, 17, 0.35);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trim-btn.is-active {
+  background: var(--lapis);
+  border-color: var(--lapis);
+  color: #fff9ee;
+}
+
+.voyage-hint {
+  margin-left: 8px;
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.touch-helm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.helm-pad {
+  background: var(--vellum);
+  color: var(--ink);
+  border: 1.4px solid var(--ink);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.helm-pad:active {
+  background: var(--ink);
+  color: var(--vellum-bright);
+}
+
+.helm-pad.is-bell {
+  background: #f5e2b5;
+  border-color: var(--gold);
+}
+
+/* Mobile Responsive */
+@media (max-width: 720px) {
+  .folio-shell {
+    padding: 6px 8px 10px;
+  }
+  .folio-header {
+    padding: 6px 8px;
+  }
+  .ink-btn kbd,
+  .voyage-hint {
+    display: none;
+  }
+  .folio-card {
+    padding: 18px 16px;
+  }
+  .folio-copy {
+    font-size: 14.5px;
+  }
+  .helm-strip {
+    justify-content: center;
+  }
+  .touch-helm {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .helm-pad {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+}
